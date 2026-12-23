@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.ui
+package fr.vincent.athanor.ui
 
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -49,14 +49,14 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import fr.vincent.monpoele.R
-import fr.vincent.monpoele.StoveViewModel
-import fr.vincent.monpoele.UiState
-import fr.vincent.monpoele.core.CLEAR_ALARM
-import fr.vincent.monpoele.core.DAY_NAMES
-import fr.vincent.monpoele.core.Phase
-import fr.vincent.monpoele.core.StoveState
-import fr.vincent.monpoele.core.alarmHelp
+import fr.vincent.athanor.R
+import fr.vincent.athanor.StoveViewModel
+import fr.vincent.athanor.UiState
+import fr.vincent.athanor.core.CLEAR_ALARM
+import fr.vincent.athanor.core.DAY_NAMES
+import fr.vincent.athanor.core.Phase
+import fr.vincent.athanor.core.StoveState
+import fr.vincent.athanor.core.alarmHelp
 import java.time.LocalDateTime
 import kotlin.math.abs
 import kotlin.math.roundToInt

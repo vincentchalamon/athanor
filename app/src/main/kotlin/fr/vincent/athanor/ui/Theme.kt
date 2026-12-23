@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.ui
+package fr.vincent.athanor.ui
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
@@ -15,7 +15,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontVariation
 import androidx.compose.ui.text.font.FontWeight
-import fr.vincent.monpoele.R
+import fr.vincent.athanor.R
 
 /** Vert émaillé pour l'interface ; la braise est réservée à la chaleur. */
 private val Light = lightColorScheme(

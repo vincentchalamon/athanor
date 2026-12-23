@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.ui
+package fr.vincent.athanor.ui
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -38,8 +38,8 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.LifecycleResumeEffect
-import fr.vincent.monpoele.StoveViewModel
-import fr.vincent.monpoele.UiState
+import fr.vincent.athanor.StoveViewModel
+import fr.vincent.athanor.UiState
 
 @Composable
 fun LoginScreen(ui: UiState, model: StoveViewModel) = Column(Modifier.padding(horizontal = 24.dp, vertical = 48.dp), Arrangement.spacedBy(16.dp)) {

@@ -1,8 +1,8 @@
-package fr.vincent.monpoele
+package fr.vincent.athanor
 
 import android.app.Application
 import android.content.Context
-import fr.vincent.monpoele.core.StoveController
+import fr.vincent.athanor.core.StoveController
 
 class App : Application() {
     /** Partagé par l'écran et les tâches de fond : jamais deux envois en même temps. */

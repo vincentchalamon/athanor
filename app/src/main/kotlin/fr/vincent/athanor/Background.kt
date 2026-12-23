@@ -1,4 +1,4 @@
-package fr.vincent.monpoele
+package fr.vincent.athanor
 
 import android.app.AlarmManager
 import android.app.PendingIntent
@@ -16,7 +16,7 @@ import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.Worker
 import androidx.work.WorkerParameters
-import fr.vincent.monpoele.core.StoveException
+import fr.vincent.athanor.core.StoveException
 import java.util.concurrent.TimeUnit
 
 /** Surveille les alarmes et change la température aux heures prévues, application fermée. */
@@ -87,6 +87,6 @@ class WakeUpReceiver : BroadcastReceiver() {
     }
 
     companion object {
-        const val WAKE_UP = "fr.vincent.monpoele.WAKE_UP"
+        const val WAKE_UP = "fr.vincent.athanor.WAKE_UP"
     }
 }

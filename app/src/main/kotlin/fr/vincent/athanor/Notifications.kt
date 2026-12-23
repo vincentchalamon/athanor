@@ -1,4 +1,4 @@
-package fr.vincent.monpoele
+package fr.vincent.athanor
 
 import android.app.Notification
 import android.app.NotificationChannel
@@ -6,8 +6,8 @@ import android.app.NotificationManager
 import android.app.PendingIntent
 import android.content.Context
 import android.content.Intent
-import fr.vincent.monpoele.core.StoveState
-import fr.vincent.monpoele.core.alarmHelp
+import fr.vincent.athanor.core.StoveState
+import fr.vincent.athanor.core.alarmHelp
 
 object Notifications {
     private const val ALARM = 1

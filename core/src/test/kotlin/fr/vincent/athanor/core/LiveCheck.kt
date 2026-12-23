@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.core
+package fr.vincent.athanor.core
 
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive

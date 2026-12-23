@@ -10,16 +10,16 @@ val signing = rootProject.file("keystore.properties").takeIf { it.exists() }
     ?.let { file -> Properties().apply { file.inputStream().use(::load) } }
 
 android {
-    namespace = "fr.vincent.monpoele"
+    namespace = "fr.vincent.athanor"
     compileSdk = 37
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "fr.vincent.monpoele"
+        applicationId = "fr.vincent.athanor"
         minSdk = 31
         targetSdk = 37
-        versionCode = 3
-        versionName = "2.1"
+        versionCode = 4
+        versionName = "2.2"
         // ./gradlew installDebug -PstoveUrl=http://127.0.0.1:8098 après « adb reverse tcp:8098 tcp:8098 », avec le faux serveur (:core:fakeCloud).
         buildConfigField("String", "STOVE_URL", "\"${providers.gradleProperty("stoveUrl").getOrElse("https://remote.mcz.it")}\"")
     }

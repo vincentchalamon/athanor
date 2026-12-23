@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.core
+package fr.vincent.athanor.core
 
 import com.sun.net.httpserver.HttpExchange
 import com.sun.net.httpserver.HttpServer

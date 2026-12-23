@@ -32,7 +32,7 @@ fun registerTool(name: String, main: String, about: String) = tasks.register<Jav
     group = "poêle"
     description = about
     classpath = sourceSets.test.get().runtimeClasspath
-    mainClass = "fr.vincent.monpoele.core.$main"
+    mainClass = "fr.vincent.athanor.core.$main"
     jvmArgs(restrictedHeaders)
     workingDir = rootDir
 }

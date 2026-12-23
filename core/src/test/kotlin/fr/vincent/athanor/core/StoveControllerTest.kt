@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.core
+package fr.vincent.athanor.core
 
 import org.junit.jupiter.api.AfterEach
 import org.junit.jupiter.api.Assertions.*

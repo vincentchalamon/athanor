@@ -16,7 +16,7 @@
         android:dataExtractionRules="@xml/no_backup"
         android:icon="@mipmap/ic_launcher"
         android:label="@string/app_name"
-        android:theme="@style/Theme.MonPoele"
+        android:theme="@style/Theme.Athanor"
         android:usesCleartextTraffic="false">
 
         <activity

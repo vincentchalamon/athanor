@@ -1,4 +1,4 @@
-package fr.vincent.monpoele
+package fr.vincent.athanor
 
 import android.app.Application
 import androidx.compose.runtime.getValue
@@ -6,12 +6,12 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import fr.vincent.monpoele.core.Phase
-import fr.vincent.monpoele.core.Plan
-import fr.vincent.monpoele.core.Program
-import fr.vincent.monpoele.core.Step
-import fr.vincent.monpoele.core.StoveException
-import fr.vincent.monpoele.core.StoveState
+import fr.vincent.athanor.core.Phase
+import fr.vincent.athanor.core.Plan
+import fr.vincent.athanor.core.Program
+import fr.vincent.athanor.core.Step
+import fr.vincent.athanor.core.StoveException
+import fr.vincent.athanor.core.StoveState
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay

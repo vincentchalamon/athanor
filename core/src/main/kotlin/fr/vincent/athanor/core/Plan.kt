@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.core
+package fr.vincent.athanor.core
 
 import kotlinx.serialization.Serializable
 import java.time.LocalDate

@@ -1,11 +1,11 @@
-package fr.vincent.monpoele
+package fr.vincent.athanor
 
 import android.content.Context
 import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import androidx.core.content.edit
-import fr.vincent.monpoele.core.Store
+import fr.vincent.athanor.core.Store
 import java.security.GeneralSecurityException
 import java.security.KeyStore
 import javax.crypto.Cipher

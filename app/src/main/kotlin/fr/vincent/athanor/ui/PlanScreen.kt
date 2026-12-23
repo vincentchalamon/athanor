@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.ui
+package fr.vincent.athanor.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -47,13 +47,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import fr.vincent.monpoele.StoveViewModel
-import fr.vincent.monpoele.UiState
-import fr.vincent.monpoele.core.DAY
-import fr.vincent.monpoele.core.DAY_NAMES
-import fr.vincent.monpoele.core.Plan
-import fr.vincent.monpoele.core.Program
-import fr.vincent.monpoele.core.hour
+import fr.vincent.athanor.StoveViewModel
+import fr.vincent.athanor.UiState
+import fr.vincent.athanor.core.DAY
+import fr.vincent.athanor.core.DAY_NAMES
+import fr.vincent.athanor.core.Plan
+import fr.vincent.athanor.core.Program
+import fr.vincent.athanor.core.hour
 import java.util.UUID
 
 private val SHORT_DAYS = listOf("L", "M", "M", "J", "V", "S", "D")

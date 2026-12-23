@@ -1,4 +1,4 @@
-package fr.vincent.monpoele
+package fr.vincent.athanor
 
 import android.Manifest
 import android.os.Build
@@ -51,12 +51,12 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import fr.vincent.monpoele.ui.HomeScreen
-import fr.vincent.monpoele.ui.LoginScreen
-import fr.vincent.monpoele.ui.PlanScreen
-import fr.vincent.monpoele.ui.ProgramEditor
-import fr.vincent.monpoele.ui.SettingsScreen
-import fr.vincent.monpoele.ui.StoveTheme
+import fr.vincent.athanor.ui.HomeScreen
+import fr.vincent.athanor.ui.LoginScreen
+import fr.vincent.athanor.ui.PlanScreen
+import fr.vincent.athanor.ui.ProgramEditor
+import fr.vincent.athanor.ui.SettingsScreen
+import fr.vincent.athanor.ui.StoveTheme
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -112,7 +112,7 @@ private fun Screen(model: StoveViewModel) {
                     Text(
                         when {
                             program != null -> if (ui.plan.programs.any { it.id == program.id }) "Modifier le programme" else "Nouveau programme"
-                            tab == Tab.HOME -> ui.stove?.name ?: "Mon poêle"
+                            tab == Tab.HOME -> ui.stove?.name ?: "Athanor"
                             else -> tab.label
                         },
                         style = MaterialTheme.typography.titleLarge,

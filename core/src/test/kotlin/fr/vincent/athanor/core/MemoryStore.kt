@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.core
+package fr.vincent.athanor.core
 
 class MemoryStore : Store {
     val values = mutableMapOf<String, String>()

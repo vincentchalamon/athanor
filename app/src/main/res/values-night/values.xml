@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="background">#0D1412</color>
-    <style name="Theme.MonPoele" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Athanor" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/background</item>
         <item name="android:windowSplashScreenBackground">@color/enamel</item>
     </style>

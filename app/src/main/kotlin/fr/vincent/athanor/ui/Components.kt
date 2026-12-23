@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.ui
+package fr.vincent.athanor.ui
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.foundation.background
@@ -58,7 +58,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import fr.vincent.monpoele.R
+import fr.vincent.athanor.R
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlin.math.abs

@@ -60,7 +60,7 @@ Il faut Android 12 ou plus, et un compte Easy Connect auquel le poêle est déj�
 2. Ouvrir le fichier. Android demande d'autoriser le navigateur à installer des applis inconnues : accepter, puis revenir en arrière.
 3. Sur un Samsung, si l'installation est refusée, désactiver le temps de l'installation
    *Paramètres > Sécurité et confidentialité > Bloqueur automatique*.
-4. Ouvrir l'appli, qui s'appelle « Mon poêle » sur le téléphone, et se connecter avec l'e-mail et le mot de passe Easy Connect. Ils restent sur le téléphone, chiffrés, et ne sont
+4. Ouvrir l'appli et se connecter avec l'e-mail et le mot de passe Easy Connect. Ils restent sur le téléphone, chiffrés, et ne sont
    envoyés qu'au serveur de MCZ.
 5. Accepter les **notifications**, pour être prévenu des alarmes.
 6. Dans *Réglages*, autoriser le **fonctionnement en arrière-plan**, pour que les températures changent à l'heure. Le bloc disparaît

@@ -1,4 +1,4 @@
-package fr.vincent.monpoele.core
+package fr.vincent.athanor.core
 
 /** Une alarme expliquée, d'après la notice MCZ Minta Air 8 S1 (chapitre 14). */
 data class AlarmHelp(
