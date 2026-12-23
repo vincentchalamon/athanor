@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Mon poêle</string>
+    <color name="enamel">#1D5145</color>
+    <color name="background">#F1F5F2</color>
+    <style name="Theme.MonPoele" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/background</item>
+        <item name="android:windowSplashScreenBackground">@color/enamel</item>
+    </style>
+</resources>

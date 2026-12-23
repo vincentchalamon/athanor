@@ -1,0 +1,1411 @@
+{
+ "registers": [
+  {
+   "reg_key": "alarms_enable",
+   "offset": 33,
+   "mask": 8,
+   "formula": "(#/8)",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": []
+  },
+  {
+   "reg_key": "alarms_get",
+   "offset": 51,
+   "mask": 32798,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": [
+    {
+     "value": 0,
+     "lang": "ENG",
+     "description": "OK"
+    },
+    {
+     "value": 0,
+     "lang": "FRE",
+     "description": "OK"
+    },
+    {
+     "value": 1,
+     "lang": "ENG",
+     "description": "A09"
+    },
+    {
+     "value": 1,
+     "lang": "FRE",
+     "description": "A09"
+    },
+    {
+     "value": 2,
+     "lang": "ENG",
+     "description": "A04"
+    },
+    {
+     "value": 2,
+     "lang": "FRE",
+     "description": "A04"
+    },
+    {
+     "value": 4,
+     "lang": "ENG",
+     "description": "A08"
+    },
+    {
+     "value": 4,
+     "lang": "FRE",
+     "description": "A08"
+    },
+    {
+     "value": 8,
+     "lang": "ENG",
+     "description": "A01"
+    },
+    {
+     "value": 8,
+     "lang": "FRE",
+     "description": "A01"
+    },
+    {
+     "value": 16,
+     "lang": "ENG",
+     "description": "A02"
+    },
+    {
+     "value": 16,
+     "lang": "FRE",
+     "description": "A02"
+    },
+    {
+     "value": 32,
+     "lang": "ENG",
+     "description": "A03"
+    },
+    {
+     "value": 32,
+     "lang": "FRE",
+     "description": "A03"
+    },
+    {
+     "value": 64,
+     "lang": "ENG",
+     "description": "A05"
+    },
+    {
+     "value": 64,
+     "lang": "FRE",
+     "description": "A05"
+    }
+   ]
+  },
+  {
+   "reg_key": "calendar_day_set",
+   "offset": 33019,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": true,
+   "set_min": 1,
+   "set_max": 31,
+   "enc_val": []
+  },
+  {
+   "reg_key": "calendar_day_week_set",
+   "offset": 33016,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 1,
+   "set_max": 7,
+   "enc_val": []
+  },
+  {
+   "reg_key": "calendar_month_set",
+   "offset": 33020,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": true,
+   "set_min": 1,
+   "set_max": 12,
+   "enc_val": []
+  },
+  {
+   "reg_key": "calendar_year_set",
+   "offset": 33021,
+   "mask": 65535,
+   "formula": "#+2000",
+   "formula_inverse": "#-2000",
+   "is_hex": true,
+   "set_min": 15,
+   "set_max": 50,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_day_friday_set",
+   "offset": 32832,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_day_monday_set",
+   "offset": 32828,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_day_saturday_set",
+   "offset": 32833,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_day_sunday_set",
+   "offset": 32834,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_day_thursday_set",
+   "offset": 32831,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_day_tuesday_set",
+   "offset": 32829,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_day_wednesday_set",
+   "offset": 32830,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_enable_set",
+   "offset": 32825,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_start_set",
+   "offset": 32826,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 143,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p1_stop_set",
+   "offset": 32827,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 144,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_day_friday_set",
+   "offset": 32842,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_day_monday_set",
+   "offset": 32838,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_day_saturday_set",
+   "offset": 32843,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_day_sunday_set",
+   "offset": 32844,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_day_thursday_set",
+   "offset": 32841,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_day_tuesday_set",
+   "offset": 32839,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_day_wednesday_set",
+   "offset": 32840,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_enable_set",
+   "offset": 32835,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_start_set",
+   "offset": 32836,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 143,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p2_stop_set",
+   "offset": 32837,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 144,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_day_friday_set",
+   "offset": 32852,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_day_monday_set",
+   "offset": 32848,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_day_saturday_set",
+   "offset": 32853,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_day_sunday_set",
+   "offset": 32854,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_day_thursday_set",
+   "offset": 32851,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_day_tuesday_set",
+   "offset": 32849,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_day_wednesday_set",
+   "offset": 32850,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_enable_set",
+   "offset": 32845,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_start_set",
+   "offset": 32846,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 143,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p3_stop_set",
+   "offset": 32847,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 144,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_day_friday_set",
+   "offset": 32862,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_day_monday_set",
+   "offset": 32858,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_day_saturday_set",
+   "offset": 32863,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_day_sunday_set",
+   "offset": 32864,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_day_thursday_set",
+   "offset": 32861,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_day_tuesday_set",
+   "offset": 32859,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_day_wednesday_set",
+   "offset": 32860,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_enable_set",
+   "offset": 32855,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_start_set",
+   "offset": 32856,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 143,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p4_stop_set",
+   "offset": 32857,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 144,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_day_friday_set",
+   "offset": 32872,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_day_monday_set",
+   "offset": 32868,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_day_saturday_set",
+   "offset": 32873,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_day_sunday_set",
+   "offset": 32874,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_day_thursday_set",
+   "offset": 32871,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_day_tuesday_set",
+   "offset": 32869,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_day_wednesday_set",
+   "offset": 32870,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_enable_set",
+   "offset": 32865,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_start_set",
+   "offset": 32866,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 143,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p5_stop_set",
+   "offset": 32867,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 144,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_day_friday_set",
+   "offset": 32882,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_day_monday_set",
+   "offset": 32878,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_day_saturday_set",
+   "offset": 32883,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_day_sunday_set",
+   "offset": 32884,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_day_thursday_set",
+   "offset": 32881,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_day_tuesday_set",
+   "offset": 32879,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_day_wednesday_set",
+   "offset": 32880,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_enable_set",
+   "offset": 32875,
+   "mask": 1,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_start_set",
+   "offset": 32876,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 143,
+   "enc_val": []
+  },
+  {
+   "reg_key": "chrono_p6_stop_set",
+   "offset": 32877,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 144,
+   "enc_val": []
+  },
+  {
+   "reg_key": "clock_hour_set",
+   "offset": 33017,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": true,
+   "set_min": 0,
+   "set_max": 23,
+   "enc_val": []
+  },
+  {
+   "reg_key": "clock_minute_set",
+   "offset": 33018,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": true,
+   "set_min": 0,
+   "set_max": 59,
+   "enc_val": []
+  },
+  {
+   "reg_key": "eco_stop_set",
+   "offset": 32798,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 1,
+   "enc_val": [
+    {
+     "value": 0,
+     "lang": "ENG",
+     "description": "Off"
+    },
+    {
+     "value": 0,
+     "lang": "FRE",
+     "description": "Off"
+    },
+    {
+     "value": 1,
+     "lang": "ENG",
+     "description": "On"
+    },
+    {
+     "value": 1,
+     "lang": "FRE",
+     "description": "On"
+    }
+   ]
+  },
+  {
+   "reg_key": "eco_temp_stop",
+   "offset": 32802,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 30,
+   "enc_val": []
+  },
+  {
+   "reg_key": "info_system_get",
+   "offset": 33029,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 25.5,
+   "enc_val": [
+    {
+     "value": 1,
+     "lang": "ENG",
+     "description": "UPDATE IN PROGRESS..."
+    },
+    {
+     "value": 1,
+     "lang": "FRE",
+     "description": "MISE À JOUR EN COURS..."
+    },
+    {
+     "value": 2,
+     "lang": "ENG",
+     "description": "UPDATE SUCCESSFUL!"
+    },
+    {
+     "value": 2,
+     "lang": "FRE",
+     "description": "MISE À JOUR RÉUSSIE !"
+    },
+    {
+     "value": 3,
+     "lang": "ENG",
+     "description": "UPDATE FAILED---"
+    },
+    {
+     "value": 3,
+     "lang": "FRE",
+     "description": "MISE À JOUR ÉCHOUÉE---"
+    }
+   ]
+  },
+  {
+   "reg_key": "navel_RevH_get",
+   "offset": 1807,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 65535,
+   "enc_val": []
+  },
+  {
+   "reg_key": "navel_RevL_get",
+   "offset": 1808,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": []
+  },
+  {
+   "reg_key": "power_set",
+   "offset": 32895,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 1,
+   "set_max": 5,
+   "enc_val": []
+  },
+  {
+   "reg_key": "real_power_enable",
+   "offset": 33,
+   "mask": 4,
+   "formula": "#/4",
+   "formula_inverse": "#*4",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": []
+  },
+  {
+   "reg_key": "real_power_get",
+   "offset": 52,
+   "mask": 255,
+   "formula": "int(#/4) +1",
+   "formula_inverse": "(#-1)*4",
+   "is_hex": false,
+   "set_min": 1,
+   "set_max": 5,
+   "enc_val": []
+  },
+  {
+   "reg_key": "status_get",
+   "offset": 33,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": [
+    {
+     "value": 0,
+     "lang": "ENG",
+     "description": "Off"
+    },
+    {
+     "value": 0,
+     "lang": "FRE",
+     "description": "Éteindre"
+    },
+    {
+     "value": 1,
+     "lang": "ENG",
+     "description": "Ignition"
+    },
+    {
+     "value": 1,
+     "lang": "FRE",
+     "description": "Allumage"
+    },
+    {
+     "value": 2,
+     "lang": "ENG",
+     "description": "Awaiting flame"
+    },
+    {
+     "value": 2,
+     "lang": "FRE",
+     "description": "En attente de flamme"
+    },
+    {
+     "value": 3,
+     "lang": "ENG",
+     "description": "Starting"
+    },
+    {
+     "value": 3,
+     "lang": "FRE",
+     "description": "Commencez"
+    },
+    {
+     "value": 4,
+     "lang": "ENG",
+     "description": "On"
+    },
+    {
+     "value": 4,
+     "lang": "FRE",
+     "description": "On"
+    },
+    {
+     "value": 5,
+     "lang": "ENG",
+     "description": "Cleaning"
+    },
+    {
+     "value": 5,
+     "lang": "FRE",
+     "description": "Nettoyage"
+    },
+    {
+     "value": 6,
+     "lang": "ENG",
+     "description": "Shut Off"
+    },
+    {
+     "value": 6,
+     "lang": "FRE",
+     "description": "Extinction"
+    },
+    {
+     "value": 7,
+     "lang": "ENG",
+     "description": "Stand-by"
+    },
+    {
+     "value": 7,
+     "lang": "FRE",
+     "description": "Stand-by"
+    },
+    {
+     "value": 8,
+     "lang": "ENG",
+     "description": "ALARM"
+    },
+    {
+     "value": 8,
+     "lang": "FRE",
+     "description": "ALARM"
+    },
+    {
+     "value": 9,
+     "lang": "ENG",
+     "description": "MEM. ALARM"
+    },
+    {
+     "value": 9,
+     "lang": "FRE",
+     "description": "MEM. ALARM"
+    }
+   ]
+  },
+  {
+   "reg_key": "status_managed_get",
+   "offset": 232,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": [
+    {
+     "value": 85,
+     "lang": "ENG",
+     "description": "ON"
+    },
+    {
+     "value": 85,
+     "lang": "FRE",
+     "description": "ON"
+    },
+    {
+     "value": 170,
+     "lang": "ENG",
+     "description": "OFF"
+    },
+    {
+     "value": 170,
+     "lang": "FRE",
+     "description": "OFF"
+    }
+   ]
+  },
+  {
+   "reg_key": "status_managed_off_enable",
+   "offset": 33,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 65535,
+   "enable_val": [
+    {
+     "value": 1
+    },
+    {
+     "value": 2
+    },
+    {
+     "value": 3
+    },
+    {
+     "value": 4
+    },
+    {
+     "value": 5
+    },
+    {
+     "value": 7
+    }
+   ],
+   "enc_val": []
+  },
+  {
+   "reg_key": "status_managed_on_enable",
+   "offset": 33,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 65535,
+   "enable_val": [
+    {
+     "value": 0
+    }
+   ],
+   "enc_val": []
+  },
+  {
+   "reg_key": "temp_air_get",
+   "offset": 1,
+   "mask": 65535,
+   "formula": "#/2",
+   "formula_inverse": "#*2",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": []
+  },
+  {
+   "reg_key": "temp_air_set",
+   "offset": 32893,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 5,
+   "set_max": 35,
+   "enc_val": []
+  },
+  {
+   "reg_key": "temp_gas_flue_get",
+   "offset": 2,
+   "mask": 255,
+   "formula": "#+30",
+   "formula_inverse": "#-30",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": []
+  },
+  {
+   "reg_key": "therm_ext_enable",
+   "offset": 32823,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": []
+  },
+  {
+   "reg_key": "therm_ext_get",
+   "offset": 6,
+   "mask": 16,
+   "formula": "#/16",
+   "formula_inverse": "#*16",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enc_val": [
+    {
+     "value": 0,
+     "lang": "ENG",
+     "description": "Off"
+    },
+    {
+     "value": 0,
+     "lang": "FRE",
+     "description": "Off"
+    },
+    {
+     "value": 1,
+     "lang": "ENG",
+     "description": "On"
+    },
+    {
+     "value": 1,
+     "lang": "FRE",
+     "description": "On"
+    }
+   ]
+  },
+  {
+   "reg_key": "vent_front_enable",
+   "offset": 32796,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enable_val": [
+    {
+     "value": 0
+    }
+   ],
+   "enc_val": []
+  },
+  {
+   "reg_key": "vent_front_set",
+   "offset": 32894,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 1,
+   "set_max": 6,
+   "enc_val": [
+    {
+     "value": 6,
+     "lang": "ENG",
+     "description": "AUTO"
+    },
+    {
+     "value": 6,
+     "lang": "FRE",
+     "description": "AUTO"
+    }
+   ]
+  },
+  {
+   "reg_key": "vent_main_enable",
+   "offset": 32796,
+   "mask": 65535,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 255,
+   "enable_val": [
+    {
+     "value": 1
+    }
+   ],
+   "enc_val": []
+  },
+  {
+   "reg_key": "vent_main_set",
+   "offset": 32894,
+   "mask": 255,
+   "formula": "#",
+   "formula_inverse": "#",
+   "is_hex": false,
+   "set_min": 0,
+   "set_max": 6,
+   "enc_val": [
+    {
+     "value": 0,
+     "lang": "ENG",
+     "description": "Off"
+    },
+    {
+     "value": 0,
+     "lang": "FRE",
+     "description": "Off"
+    },
+    {
+     "value": 6,
+     "lang": "ENG",
+     "description": "Auto"
+    },
+    {
+     "value": 6,
+     "lang": "FRE",
+     "description": "Auto"
+    }
+   ]
+  }
+ ],
+ "buffer": {
+  "1": 26,
+  "2": 0,
+  "6": 129,
+  "33": 9,
+  "51": 64,
+  "52": 0,
+  "232": 32,
+  "1807": 0,
+  "1808": 98,
+  "32796": 1,
+  "32798": 1,
+  "32802": 5,
+  "32823": 0,
+  "32825": 0,
+  "32826": 132,
+  "32827": 42,
+  "32828": 1,
+  "32829": 1,
+  "32830": 1,
+  "32831": 1,
+  "32832": 1,
+  "32833": 1,
+  "32834": 1,
+  "32835": 0,
+  "32836": 42,
+  "32837": 132,
+  "32838": 1,
+  "32839": 1,
+  "32840": 1,
+  "32841": 1,
+  "32842": 1,
+  "32843": 1,
+  "32844": 1,
+  "32845": 0,
+  "32846": 0,
+  "32847": 0,
+  "32848": 0,
+  "32849": 0,
+  "32850": 0,
+  "32851": 0,
+  "32852": 0,
+  "32853": 0,
+  "32854": 0,
+  "32855": 0,
+  "32856": 0,
+  "32857": 0,
+  "32858": 0,
+  "32859": 0,
+  "32860": 0,
+  "32861": 0,
+  "32862": 0,
+  "32863": 0,
+  "32864": 0,
+  "32865": 0,
+  "32866": 0,
+  "32867": 0,
+  "32868": 0,
+  "32869": 0,
+  "32870": 0,
+  "32871": 0,
+  "32872": 0,
+  "32873": 0,
+  "32874": 0,
+  "32875": 0,
+  "32876": 0,
+  "32877": 0,
+  "32878": 0,
+  "32879": 0,
+  "32880": 0,
+  "32881": 0,
+  "32882": 0,
+  "32883": 0,
+  "32884": 0,
+  "32893": 19,
+  "32894": 6,
+  "32895": 1,
+  "33016": 3,
+  "33017": 18,
+  "33018": 32,
+  "33019": 35,
+  "33020": 18,
+  "33021": 38,
+  "33029": 2
+ }
+}

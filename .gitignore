@@ -1,0 +1,9 @@
+.gradle/
+.kotlin/
+build/
+local.properties
+*.keystore
+keystore.properties
+config.json
+!gradle/wrapper/gradle-wrapper.jar
+*.apk
