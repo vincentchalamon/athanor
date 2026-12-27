@@ -43,9 +43,17 @@ data class StoveState(
     /** Programmes actifs dans le poêle. */
     val slots: List<StoveSlot>,
     val disabledSlots: List<StoveSlot>,
+    /** Début du refroidissement, tel que vu par l'application, en millisecondes. Le poêle ne le donne pas. */
+    val coolingSince: Long? = null,
 ) {
     val alarmed get() = phase == Phase.ALARM
+
+    /** Fin prévue du refroidissement. Il dure plus longtemps si les fumées restent chaudes : seul [canIgnite] fait foi. */
+    val coolingEnd get() = coolingSince?.plus(COOLING_MINUTES * 60_000L)
 }
+
+/** Durée fixe de l'extracteur de fumées après un arrêt, d'après la notice. */
+const val COOLING_MINUTES = 10
 
 internal const val STATUS = "status_get"
 internal const val ALARMS = "alarms_get"

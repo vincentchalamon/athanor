@@ -65,6 +65,11 @@ class StoveController(
     fun refresh(): StoveState {
         val buffer = withSession { client.read(it) }
         var state = Reading(load("session")!!, buffer).toState(today, now().toEpochMilli())
+        state = state.copy(coolingSince = when (state.phase) {
+            Phase.COOLING -> lastState?.coolingSince ?: state.readAt
+            Phase.UNKNOWN -> lastState?.coolingSince // lecture ratée : le décompte continue
+            else -> null
+        })
         if (state.alarmed) {
             store["brazierToEmpty"] = "1"
             // Une fois l'alarme mémorisée, le poêle peut oublier son code : on garde le dernier vu.

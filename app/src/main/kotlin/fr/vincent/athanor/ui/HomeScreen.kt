@@ -26,8 +26,10 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -53,10 +55,12 @@ import fr.vincent.athanor.R
 import fr.vincent.athanor.StoveViewModel
 import fr.vincent.athanor.UiState
 import fr.vincent.athanor.core.CLEAR_ALARM
+import fr.vincent.athanor.core.COOLING_MINUTES
 import fr.vincent.athanor.core.DAY_NAMES
 import fr.vincent.athanor.core.Phase
 import fr.vincent.athanor.core.StoveState
 import fr.vincent.athanor.core.alarmHelp
+import kotlinx.coroutines.delay
 import java.time.LocalDateTime
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -166,21 +170,45 @@ private fun PowerSwitch(ui: UiState, stove: StoveState, model: StoveViewModel) {
             Checkbox(emptied, null, Modifier.padding(12.dp))
             Text("Le poêle sort d'une alarme. J'ai vidé et nettoyé le brasier.", color = MaterialTheme.colorScheme.onErrorContainer)
         }
-        PowerToggle(
-            on = stove.canShutDown,
-            busy = ui.sending && ui.pendingSetpoint == null,
-            enabled = ui.fresh && (stove.canShutDown || stove.canIgnite) && (!mustCheck || emptied),
-            label = when {
-                stove.canShutDown -> "Poêle allumé"
-                stove.canIgnite -> "Poêle éteint"
-                stove.phase == Phase.COOLING -> "Refroidissement en cours"
-                else -> "Commande indisponible"
-            },
-        ) {
-            if (stove.canShutDown) model.shutDown() else model.ignite(emptied)
-            emptied = false
+        val busy = ui.sending && ui.pendingSetpoint == null
+        when {
+            stove.phase == Phase.COOLING && ui.connectionError == null -> Cooling(stove, ui.fresh)
+            ui.connectionError != null -> PowerLock("Commande indisponible", "Le poêle doit d'abord répondre.")
+            mustCheck && !emptied && !busy -> PowerLock("Allumage bloqué", "Confirme ci-dessus que le brasier est propre.")
+            ui.fresh && !stove.canShutDown && !stove.canIgnite -> PowerLock("Commande indisponible", "L'état du poêle est illisible. Nouvel essai dans une minute.")
+            else -> PowerToggle(
+                on = stove.canShutDown,
+                busy = busy || !ui.fresh,
+                enabled = ui.fresh,
+                label = if (stove.canShutDown) "Poêle allumé" else "Poêle éteint",
+            ) {
+                if (stove.canShutDown) model.shutDown() else model.ignite(emptied)
+                emptied = false
+            }
         }
     }
+}
+
+/** MCZ n'autorise pas l'allumage à distance tant que le poêle refroidit. */
+@Composable
+private fun Cooling(stove: StoveState, fresh: Boolean) {
+    var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
+    LaunchedEffect(Unit) {
+        while (true) {
+            now = System.currentTimeMillis()
+            delay(1000)
+        }
+    }
+    val end = stove.coolingEnd ?: return
+    val total = COOLING_MINUTES * 60_000L
+    val left = (end - now).coerceIn(0, total)
+    val minutes = (left + 59_999) / 60_000
+    val reason = when {
+        left > 0 -> "Rallumage possible dans environ $minutes min."
+        !fresh -> "Vérification en cours…"
+        else -> "Plus long que prévu, encore un instant."
+    }
+    PowerLock("Le poêle refroidit", reason, cold) { Countdown(minutes, left.toFloat() / total, cold) }
 }
 
 @Composable
