@@ -1,13 +1,22 @@
 name: Tests
 
-on: pull_request
+on:
+  pull_request:
+  # Remplit le cache Gradle de main, le seul que toutes les PR peuvent lire.
+  push:
+    branches: [main]
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   tests:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
 
@@ -17,4 +26,4 @@ jobs:
           java-version: 25
           cache: gradle
 
-      - run: ./gradlew :core:test
+      - run: ./gradlew --parallel --continue :core:test :app:assembleDebug :app:lintDebug
