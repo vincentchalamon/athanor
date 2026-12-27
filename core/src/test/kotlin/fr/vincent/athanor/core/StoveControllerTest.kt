@@ -170,6 +170,20 @@ class StoveControllerTest {
     }
 
     @Test
+    fun `estime le debut d'un refroidissement commence entre deux lectures`() {
+        login()
+        // minutes depuis la lecture précédente -> secondes restantes affichées
+        for ((gap, left) in listOf(0L to 600L, 1L to 588L, 5L to 540L, 10L to 480L, 180L to 480L)) {
+            cloud.set(status = 4)
+            stove.refresh()
+            clock = clock.plusMinutes(gap)
+            cloud.set(status = 6)
+            val state = stove.refresh()
+            assertEquals(left, (state.coolingEnd!! - state.readAt) / 1000, "$gap min")
+        }
+    }
+
+    @Test
     fun `signale un poele qui ignore la commande`() {
         login()
         cloud.deaf = true
