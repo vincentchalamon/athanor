@@ -166,13 +166,13 @@ private fun PowerSwitch(ui: UiState, stove: StoveState, model: StoveViewModel) {
             Checkbox(emptied, null, Modifier.padding(12.dp))
             Text("Le poêle sort d'une alarme. J'ai vidé et nettoyé le brasier.", color = MaterialTheme.colorScheme.onErrorContainer)
         }
-        SlideSwitch(
+        PowerToggle(
             on = stove.canShutDown,
             busy = ui.sending && ui.pendingSetpoint == null,
             enabled = ui.fresh && (stove.canShutDown || stove.canIgnite) && (!mustCheck || emptied),
             label = when {
-                stove.canShutDown -> "Glisser pour éteindre"
-                stove.canIgnite -> "Glisser pour allumer"
+                stove.canShutDown -> "Poêle allumé"
+                stove.canIgnite -> "Poêle éteint"
                 stove.phase == Phase.COOLING -> "Refroidissement en cours"
                 else -> "Commande indisponible"
             },

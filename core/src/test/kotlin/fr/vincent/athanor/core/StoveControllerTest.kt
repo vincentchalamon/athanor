@@ -150,6 +150,15 @@ class StoveControllerTest {
     }
 
     @Test
+    fun `signale un poele qui ignore la commande`() {
+        login()
+        cloud.deaf = true
+        refused("n'a pas réagi") { stove.ignite(brazierEmptied = false) }
+        cloud.set(status = 4)
+        refused("n'a pas réagi") { stove.shutDown() }
+    }
+
+    @Test
     fun `regle la consigne dans les limites du poele`() {
         login()
         assertEquals(21, stove.setSetpoint(21).setpoint)

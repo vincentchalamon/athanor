@@ -208,7 +208,9 @@ class StoveController(
             if (state.phase != before.phase) return state
             sleep(2000)
         }
-        return refresh()
+        val state = refresh()
+        if (state.phase == before.phase) throw StoveException("Le poêle a reçu la commande mais n'a pas réagi. Vérifie-le, puis réessaie.", retryable = true)
+        return state
     }
 
     private fun write(values: Map<String, Int>) {
