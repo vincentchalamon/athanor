@@ -20,6 +20,8 @@ class FakeCloud(port: Int = 0) : AutoCloseable {
     var logins = 0
     var online = true
     var broken = false
+    /** Confirme les commandes marche/arrêt sans les exécuter. */
+    var deaf = false
 
     private val server = HttpServer.create(InetSocketAddress(InetAddress.getLoopbackAddress(), port), 0)
     val url get() = "http://127.0.0.1:${server.address.port}"
@@ -72,7 +74,7 @@ class FakeCloud(port: Int = 0) : AutoCloseable {
                 val written = ints("Items").zip(ints("Values")).toMap()
                 writes += written
                 memory += written
-                when (written[SWITCH_AT]) {
+                if (!deaf) when (written[SWITCH_AT]) {
                     85 -> memory[STATUS_AT] = 1
                     170 -> memory[STATUS_AT] = 6
                 }

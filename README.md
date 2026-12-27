@@ -6,7 +6,7 @@ Appli Android pour piloter un poêle à granulés MCZ, à la place d'[Easy Conne
 Elle est née du reverse engineering d'Easy Connect : même compte, même serveur, mais une appli entièrement réécrite.
 
 <p>
-  <img src="docs/accueil.png" width="24%" alt="Écran principal : poêle en marche, température voulue, bouton glissant">
+  <img src="docs/accueil.png" width="24%" alt="Écran principal : poêle en marche, température voulue, interrupteur">
   <img src="docs/programmes.png" width="24%" alt="Programmes : 16° la nuit, 18° le jour">
   <img src="docs/horloge.png" width="24%" alt="Choix de l'heure sur une horloge">
   <img src="docs/alarme.png" width="24%" alt="Alarme A05 expliquée, avec les étapes à suivre">
@@ -35,7 +35,7 @@ Elle est née du reverse engineering d'Easy Connect : même compte, même serveu
 **Sécurité**
 - L'allumage est impossible tant que le poêle est en alarme.
 - Après une alarme, il faut confirmer que le brasier est vidé avant de rallumer : des granulés non brûlés peuvent exploser.
-- Allumer ou éteindre demande de faire glisser le bouton, pour éviter les appuis accidentels.
+- L'appli prévient si le poêle ne réagit pas à une commande de marche ou d'arrêt.
 
 **Confort**
 - Les barres d'Android restent visibles : l'appli ne s'ouvre plus en plein écran.
