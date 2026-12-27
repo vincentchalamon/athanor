@@ -65,6 +65,12 @@ class StoveController(
     fun refresh(): StoveState {
         val buffer = withSession { client.read(it) }
         var state = Reading(load("session")!!, buffer).toState(today, now().toEpochMilli())
+        val previous = lastState
+        state = state.copy(coolingSince = when (state.phase) {
+            Phase.COOLING -> previous?.coolingSince ?: coolingStart(previous?.readAt, state.readAt)
+            Phase.UNKNOWN -> previous?.coolingSince // lecture ratée : le décompte continue
+            else -> null
+        })
         if (state.alarmed) {
             store["brazierToEmpty"] = "1"
             // Une fois l'alarme mémorisée, le poêle peut oublier son code : on garde le dernier vu.
@@ -184,6 +190,16 @@ class StoveController(
     }
 
     // ---------- outils ----------
+
+    /**
+     * L'arrêt a eu lieu entre les deux dernières lectures, et depuis moins que la durée du refroidissement. On le suppose
+     * aux 80 % de cet intervalle : mieux vaut un décompte un peu long, que le poêle écourte, qu'un décompte dépassé.
+     */
+    private fun coolingStart(previous: Long?, now: Long): Long {
+        val longest = COOLING_MINUTES * 60_000L
+        val gap = if (previous == null) longest else (now - previous).coerceIn(0, longest)
+        return now - gap / 5
+    }
 
     private fun change(key: String, value: Int): StoveState {
         readForWriting()

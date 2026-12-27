@@ -2,6 +2,7 @@ package fr.vincent.athanor.ui
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
@@ -39,11 +41,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import fr.vincent.athanor.R
 import kotlinx.coroutines.delay
@@ -129,6 +134,42 @@ fun PowerToggle(on: Boolean, busy: Boolean, enabled: Boolean, label: String, onT
             Modifier.semantics { contentDescription = "Poêle" }, enabled = enabled && !busy,
             colors = SwitchDefaults.colors(checkedTrackColor = colors.tertiary, checkedThumbColor = colors.onTertiary),
         )
+    }
+}
+
+/** Remplace [PowerToggle] quand la commande est bloquée : sans interrupteur, rien ne ressemble à un bouton en panne. */
+@Composable
+fun PowerLock(title: String, reason: String, color: Color = MaterialTheme.colorScheme.onSurfaceVariant, trailing: @Composable () -> Unit = {}) = Row(
+    Modifier.fillMaxWidth().heightIn(min = 80.dp).clip(RoundedCornerShape(24.dp)).background(color.copy(alpha = 0.08f))
+        .border(1.5.dp, color.copy(alpha = 0.6f), RoundedCornerShape(24.dp)).padding(horizontal = 20.dp, vertical = 14.dp)
+        .semantics(mergeDescendants = true) {},
+    Arrangement.spacedBy(16.dp), Alignment.CenterVertically,
+) {
+    Icon(painterResource(R.drawable.ic_lock), null, Modifier.size(30.dp), color)
+    Column(Modifier.weight(1f)) {
+        Text(title, style = MaterialTheme.typography.titleMedium)
+        Text(reason, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+    trailing()
+}
+
+/** Anneau qui se vide autour des minutes restantes. À zéro, il tourne sans chiffre. Le texte voisin suffit aux lecteurs d'écran. */
+@Composable
+fun Countdown(minutes: Long, progress: Float, color: Color) {
+    // Grandit avec le texte réglé sur le téléphone, mais laisse de la place à celui d'à côté.
+    val density = LocalDensity.current
+    val size = 58.dp * density.fontScale.coerceIn(1f, 1.3f)
+    val track = color.copy(alpha = 0.2f)
+    Box(Modifier.size(size).clearAndSetSemantics {}, Alignment.Center) {
+        if (minutes == 0L) CircularProgressIndicator(Modifier.fillMaxSize(), color, 5.dp, track)
+        else {
+            CircularProgressIndicator({ progress }, Modifier.fillMaxSize(), color, 5.dp, track)
+            val (large, small) = with(density) { (size * 0.35f).toSp() to (size * 0.21f).toSp() }
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                Text("$minutes", color = color, fontSize = large, lineHeight = large, fontWeight = FontWeight.Bold)
+                Text("min", color = color, fontSize = small, lineHeight = small, fontWeight = FontWeight.SemiBold)
+            }
+        }
     }
 }
 

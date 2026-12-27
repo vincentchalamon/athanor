@@ -150,6 +150,40 @@ class StoveControllerTest {
     }
 
     @Test
+    fun `retient le debut du refroidissement jusqu'a l'extinction`() {
+        login()
+        cloud.set(status = 4)
+        val start = clock.atZone(paris).toInstant().toEpochMilli()
+        assertEquals(start, stove.shutDown().coolingSince)
+
+        clock = clock.plusMinutes(3)
+        cloud.set(status = 0x8000) // lecture ratée
+        stove.refresh()
+        cloud.set(status = 6)
+        assertEquals(start + 10 * 60_000, controller().refresh().coolingEnd)
+
+        clock = clock.plusMinutes(20) // plus long que prévu : seul le poêle débloque l'allumage
+        assertFalse(stove.refresh().canIgnite)
+        cloud.set(status = 0)
+        assertNull(stove.refresh().coolingSince)
+        assertTrue(stove.lastState!!.canIgnite)
+    }
+
+    @Test
+    fun `estime le debut d'un refroidissement commence entre deux lectures`() {
+        login()
+        // minutes depuis la lecture précédente -> secondes restantes affichées
+        for ((gap, left) in listOf(0L to 600L, 1L to 588L, 5L to 540L, 10L to 480L, 180L to 480L)) {
+            cloud.set(status = 4)
+            stove.refresh()
+            clock = clock.plusMinutes(gap)
+            cloud.set(status = 6)
+            val state = stove.refresh()
+            assertEquals(left, (state.coolingEnd!! - state.readAt) / 1000, "$gap min")
+        }
+    }
+
+    @Test
     fun `signale un poele qui ignore la commande`() {
         login()
         cloud.deaf = true

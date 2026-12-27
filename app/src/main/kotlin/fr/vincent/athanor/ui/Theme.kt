@@ -71,6 +71,9 @@ fun StoveTheme(content: @Composable () -> Unit) {
     MaterialTheme(colors, typography = Typography().with(Atkinson), content = content)
 }
 
+/** Refroidissement : ni la braise de « allumé », ni le gris de « éteint ». */
+val cold: Color @Composable get() = if (isSystemInDarkTheme()) Color(0xFF8FCBE6) else Color(0xFF2C6A86)
+
 /** Du bleu (16° et moins) au rouge braise (22° et plus), en passant par l'ambre. Un texte blanc reste lisible dessus. */
 fun temperatureColor(degrees: Int): Color {
     val scale = listOf(Color(0xFF2C6A86), Color(0xFF8A6100), Color(0xFFB04A08), Color(0xFFB3261E))

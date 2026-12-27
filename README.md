@@ -12,6 +12,7 @@ Elle est née du reverse engineering d'Easy Connect : même compte, même serveu
   <img src="docs/alarme.png" width="24%" alt="Alarme A05 expliquée, avec les étapes à suivre">
 </p>
 <p>
+  <img src="docs/refroidissement.png" width="24%" alt="Poêle qui refroidit : allumage verrouillé, 7 minutes restantes">
   <img src="docs/reglages-poele.png" width="24%" alt="Puissance, ventilation et Eco Stop">
   <img src="docs/sombre.png" width="24%" alt="Écran principal en thème sombre">
 </p>
@@ -35,7 +36,12 @@ Elle est née du reverse engineering d'Easy Connect : même compte, même serveu
 **Sécurité**
 - L'allumage est impossible tant que le poêle est en alarme.
 - Après une alarme, il faut confirmer que le brasier est vidé avant de rallumer : des granulés non brûlés peuvent exploser.
+- Après un arrêt, l'allumage reste verrouillé le temps du refroidissement, avec un décompte. Le poêle ne donne pas la durée :
+  elle est estimée à 10 minutes d'après la notice, et l'allumage revient quand il se déclare éteint.
+- Quand la commande est bloquée, l'interrupteur laisse place à un cadenas et à la raison du blocage.
 - L'appli prévient si le poêle ne réagit pas à une commande de marche ou d'arrêt.
+
+<img src="docs/etats.png" width="60%" alt="États du bouton, en clair et en sombre : allumé, refroidissement avec décompte, éteint, allumage bloqué, commande indisponible">
 
 **Confort**
 - Les barres d'Android restent visibles : l'appli ne s'ouvre plus en plein écran.
