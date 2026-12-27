@@ -115,3 +115,7 @@ Ces deux fichiers sont à sauvegarder : sans cette clé, une mise à jour ne s'i
 
 - Protocole : [home_assistant_micronova_agua_iot](https://github.com/vincentwolsink/home_assistant_micronova_agua_iot)
 - Police : Atkinson Hyperlegible Next, [licence OFL](licenses/atkinson-hyperlegible-next-OFL.txt)
+
+## Licence
+
+[Apache 2.0](LICENSE), sauf la police, sous [licence OFL](licenses/atkinson-hyperlegible-next-OFL.txt).
