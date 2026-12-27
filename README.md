@@ -99,7 +99,7 @@ Lire l'état du vrai poêle, sans rien écrire, avec un fichier `config.json` à
 ### Publier une version
 
 1. Augmenter `versionCode` et `versionName` dans `app/build.gradle.kts`.
-2. Pousser le tag correspondant, par exemple `git tag v2.1 && git push origin v2.1`.
+2. Pousser le tag correspondant, par exemple `git tag v2.2.1 && git push origin v2.2.1`.
 
 GitHub Actions lance alors les tests, construit l'APK signé et l'attache à la release. La signature vient de deux secrets du dépôt :
 `KEYSTORE` (le fichier `poele.keystore` en base64) et `KEYSTORE_PROPERTIES` (le contenu de `keystore.properties`).

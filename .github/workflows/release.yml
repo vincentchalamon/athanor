@@ -38,4 +38,6 @@ jobs:
         run: |
           apk="athanor-${GITHUB_REF_NAME#v}.apk"
           mv app/build/outputs/apk/release/app-release.apk "$apk"
-          gh release create "$GITHUB_REF_NAME" "$apk" --generate-notes
+          # La release existe déjà si elle a été créée depuis l'interface de GitHub.
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" "$apk" --clobber

@@ -18,8 +18,8 @@ android {
         applicationId = "fr.vincent.athanor"
         minSdk = 31
         targetSdk = 37
-        versionCode = 4
-        versionName = "2.2"
+        versionCode = 5
+        versionName = "2.2.1"
         // ./gradlew installDebug -PstoveUrl=http://127.0.0.1:8098 après « adb reverse tcp:8098 tcp:8098 », avec le faux serveur (:core:fakeCloud).
         buildConfigField("String", "STOVE_URL", "\"${providers.gradleProperty("stoveUrl").getOrElse("https://remote.mcz.it")}\"")
     }
